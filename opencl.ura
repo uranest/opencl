@@ -2,4 +2,24 @@ use "@/core"
 
 @if has("OpenCL"):
     use "./opencl/bindings"
+    use "./opencl/device"
+@else:
+    struct OpenCL:
+        title String
+
+        pub fn open() Promise<OpenCL>:
+            return Promise::fail("opencl: library not found")
+
+        fn name() String:
+            return self.title
+
+        fn take_platform() i8[]:
+            return []
+
+        fn take_device() i8[]:
+            return []
+
+    operator = (left &OpenCL, right &OpenCL):
+        left.title = right.title
 @end
+

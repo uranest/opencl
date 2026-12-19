@@ -1,0 +1,58 @@
+struct OpenCL:
+    platform i8[]
+    device i8[]
+    title String
+
+    pub fn open() Promise<OpenCL>:
+        platforms_n u32 = 0
+        listed i32 = Cl::clGetPlatformIDs(0, [], &platforms_n)
+        failed bool = listed != Cl::CL_SUCCESS
+        empty bool = platforms_n == 0
+        if failed or empty:
+            return Promise::fail("opencl: no platform")
+
+        platforms Array<i8[]>
+        platforms.resize(platforms_n as i32)
+        Cl::clGetPlatformIDs(platforms_n, platforms.data as i8[], &platforms_n)
+
+        for platform in platforms:
+            devices_n u32 = 0
+            found i32 = Cl::clGetDeviceIDs(platform, Cl::DEVICE_TYPE_GPU, 0, [], &devices_n)
+            missing bool = found != Cl::CL_SUCCESS
+            none bool = devices_n == 0
+            if missing or none:
+                continue
+
+            devices Array<i8[]>
+            devices.resize(devices_n as i32)
+            Cl::clGetDeviceIDs(platform, Cl::DEVICE_TYPE_GPU, devices_n, devices.data as i8[], &devices_n)
+
+            device i8[] = devices[0]
+            bytes u64 = 0
+            Cl::clGetDeviceInfo(device, Cl::DEVICE_NAME, 0, [], &bytes)
+            name Array<i8>
+            name.resize(bytes as i32)
+            Cl::clGetDeviceInfo(device, Cl::DEVICE_NAME, bytes, name.data, &bytes)
+
+            title String = name.data
+            return Promise::ok({platform: platform, device: device, title: title})
+
+        return Promise::fail("opencl: no GPU device")
+
+    fn name() String:
+        return self.title
+
+    fn take_platform() i8[]:
+        platform i8[] = self.platform
+        self.platform = []
+        return platform
+
+    fn take_device() i8[]:
+        device i8[] = self.device
+        self.device = []
+        return device
+
+operator = (left &OpenCL, right &OpenCL):
+    left.platform = right.platform
+    left.device = right.device
+    left.title = right.title
