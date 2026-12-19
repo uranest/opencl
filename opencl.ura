@@ -1,0 +1,5 @@
+use "@/core"
+
+@if has("OpenCL"):
+    use "./opencl/bindings"
+@end

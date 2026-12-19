@@ -1,0 +1,10 @@
+link "OpenCL"
+
+mod Cl:
+    CL_SUCCESS i32 = 0
+    DEVICE_TYPE_GPU u64 = 4
+    DEVICE_NAME u32 = 4139
+
+    proto clGetPlatformIDs(count u32, platforms i8[], got &u32) i32
+    proto clGetDeviceIDs(platform i8[], kind u64, count u32, devices i8[], got &u32) i32
+    proto clGetDeviceInfo(device i8[], param u32, size u64, value i8[], got &u64) i32
