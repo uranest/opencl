@@ -27,14 +27,18 @@ struct OpenCL:
             devices.resize(devices_n as i32)
             Cl::clGetDeviceIDs(platform, Cl::DEVICE_TYPE_GPU, devices_n, devices.data as i8[], &devices_n)
 
-            device i8[] = devices[0]
+            empty_devices bool = devices.is_empty()
+            if empty_devices:
+                continue
+
+            device i8[] = devices.front()
             bytes u64 = 0
             Cl::clGetDeviceInfo(device, Cl::DEVICE_NAME, 0, [], &bytes)
             name Array<i8>
             name.resize(bytes as i32)
             Cl::clGetDeviceInfo(device, Cl::DEVICE_NAME, bytes, name.data, &bytes)
 
-            title String = name.data
+            title String = String::create(name.data)
             return Promise::ok({platform: platform, device: device, title: title})
 
         return Promise::fail("opencl: no GPU device")
