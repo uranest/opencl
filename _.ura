@@ -1,8 +1,8 @@
 use "@/core"
 
 @if has("OpenCL"):
-    use "./opencl/bindings"
-    use "./opencl/device"
+    use "./bindings"
+    use "./device"
 @else:
     struct OpenCL:
         title String
@@ -12,12 +12,6 @@ use "@/core"
 
         fn name() String:
             return self.title
-
-        fn take_platform() i8[]:
-            return []
-
-        fn take_device() i8[]:
-            return []
 
     operator = (left &OpenCL, right &OpenCL):
         left.title = right.title

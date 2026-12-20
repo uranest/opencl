@@ -27,7 +27,7 @@ struct OpenCL:
             devices.resize(devices_n as i32)
             Cl::clGetDeviceIDs(platform, Cl::DEVICE_TYPE_GPU, devices_n, devices.data as i8[], &devices_n)
 
-            empty_devices bool = devices.is_empty()
+            empty_devices bool = devices.isEmpty()
             if empty_devices:
                 continue
 
@@ -45,16 +45,6 @@ struct OpenCL:
 
     fn name() String:
         return self.title
-
-    fn take_platform() i8[]:
-        platform i8[] = self.platform
-        self.platform = []
-        return platform
-
-    fn take_device() i8[]:
-        device i8[] = self.device
-        self.device = []
-        return device
 
 operator = (left &OpenCL, right &OpenCL):
     left.platform = right.platform

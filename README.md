@@ -25,9 +25,9 @@ The machine needs OpenCL, and a GPU device on some platform.
 ## Files
 
 ```
-opencl.ura
-opencl/bindings.ura
-opencl/device.ura
+_.ura
+bindings/_.ura
+device/_.ura
 ```
 
 If the library is missing, `OpenCL::open` fails with a clear reason. `gpu` then tries CUDA.
