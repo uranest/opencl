@@ -4,6 +4,7 @@ use "@/core"
     use "./bindings"
     use "./device"
 @else:
+    io::err("opencl: library not found\n")
     struct OpenCL:
         title String
 
