@@ -38,7 +38,7 @@ struct OpenCL:
             name.resize(bytes as i32)
             Cl::clGetDeviceInfo(device, Cl::DEVICE_NAME, bytes, name.data, &bytes)
 
-            title String = String::create(name.data)
+            title String = String::new(name.data)
             return Promise::ok({platform: platform, device: device, title: title})
 
         return Promise::fail("opencl: no GPU device")

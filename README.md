@@ -31,3 +31,8 @@ device/_.ura
 ```
 
 If the library is missing, `OpenCL::open` fails with a clear reason. `gpu` then tries CUDA.
+
+## Examples
+
+This is a reusable library. It stays in [uranest](https://github.com/uranest).
+Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
