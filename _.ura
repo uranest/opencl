@@ -4,17 +4,5 @@ use "@/core"
     use "./bindings"
     use "./device"
 @else:
-    io::err("opencl: library not found\n")
-    struct OpenCL:
-        title String
-
-        pub fn open() Promise<OpenCL>:
-            return Promise::fail("opencl: library not found")
-
-        fn name() String:
-            return self.title
-
-    operator = (left &OpenCL, right &OpenCL):
-        left.title = right.title
+    use "./missing"
 @end
-
